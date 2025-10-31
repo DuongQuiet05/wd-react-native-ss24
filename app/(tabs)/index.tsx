@@ -1,98 +1,131 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from "react";
+import {
+  FlatList,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const messages = [
+  {
+    id: "1",
+    name: "Media Box",
+    message: "Zing MP3: [APP] Hãy để KAKA khai...",
+    time: "",
+    unread: true,
+    image: "https://cdn-icons-png.flaticon.com/512/5968/5968841.png",
+    pinned: true,
+  },
+  {
+    id: "2",
+    name: "Thời Tiết",
+    message: "Chất lượng không khí Sài Gòn ổn...",
+    time: "5 giờ",
+    unread: true,
+    image: "https://cdn-icons-png.flaticon.com/512/414/414825.png",
+  },
+  {
+    id: "3",
+    name: "Cộng đồng Game Online",
+    message: "Thư Giãn Sảng Khoái Cùng Crazy...",
+    time: "T4",
+    unread: true,
+    image: "https://cdn-icons-png.flaticon.com/512/3208/3208750.png",
+  },
+  {
+    id: "4",
+    name: "ZaloPay",
+    message: "Bạn có voucher Hóa đơn! Giảm 50K...",
+    time: "T2",
+    unread: true,
+    image: "https://upload.wikimedia.org/wikipedia/vi/3/3d/ZaloPay_Logo.png",
+  },
+  {
+    id: "5",
+    name: "Zalo Sticker",
+    message: "ỦA ĐANG CHƠI DZUI TỰ NHIÊN KHỊA?...",
+    time: "T2",
+    unread: true,
+    image: "https://cdn-icons-png.flaticon.com/512/727/727399.png",
+  },
+];
 
-export default function HomeScreen() {
+export default function MessageScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <SafeAreaView style={styles.safe}>
+      <FlatList
+        data={messages}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => <MessageItem item={item} />}
+        ItemSeparatorComponent={() => <View style={styles.separator} />}
+      />
+    </SafeAreaView>
+  );
+}
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+function MessageItem({ item }: any) {
+  return (
+    <TouchableOpacity style={styles.row} activeOpacity={0.8}>
+      <Image source={{ uri: item.image }} style={styles.avatar} />
+
+      <View style={styles.middle}>
+        <View style={styles.topRow}>
+          <Text style={styles.name}>{item.name}</Text>
+          {item.time ? <Text style={styles.time}>{item.time}</Text> : null}
+        </View>
+
+        <Text style={styles.message} numberOfLines={1}>
+          {item.message}
+        </Text>
+      </View>
+
+      {item.unread && (
+        <View style={styles.badge}>
+          <Text style={styles.badgeText}>N</Text>
+        </View>
+      )}
+    </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  safe: { flex: 1, backgroundColor: "#fff" },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 12,
+    paddingVertical: 10,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  avatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: "#E5E7EB",
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  middle: { flex: 1, marginLeft: 10 },
+  topRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  name: { fontSize: 15, fontWeight: "600", color: "#111827" },
+  time: { fontSize: 12, color: "#9CA3AF" },
+  message: { fontSize: 13, color: "#4B5563", marginTop: 2 },
+  badge: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: "#EF4444",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  badgeText: { color: "#fff", fontSize: 12, fontWeight: "700" },
+  separator: {
+    height: 0.5,
+    backgroundColor: "#E5E7EB",
+    marginLeft: 70,
   },
 });
